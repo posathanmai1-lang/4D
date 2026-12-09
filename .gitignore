@@ -1,0 +1,25 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Tenant data plane - never commit scan ledgers, logs, or reports
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+orchestrator/reports/
+
+# Secrets & local env
+.env
+.env.*
+
+# Scratch & OS noise
+scratch/
+.DS_Store
+Thumbs.db

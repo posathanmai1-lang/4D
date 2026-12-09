@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4D Coverage</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <span class="wordmark">4D</span>
+      <span id="scope-badge" class="badge badge-unverified">UNVERIFIED</span>
+    </div>
+    <div class="header-right">
+      <span id="target-origin" class="target-origin" title="Target Origin">—</span>
+      <button id="btn-refresh" class="btn-icon" title="Refresh ledger" aria-label="Refresh">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="stats-row">
+      <div class="stat-box">
+        <div id="route-count" class="stat-value">—</div>
+        <div class="stat-label">routes mapped</div>
+      </div>
+      <div class="stat-box stat-right">
+        <div id="coverage-pct" class="stat-value">—</div>
+        <div class="stat-label">coverage</div>
+      </div>
+    </section>
+
+    <!-- Active Unlock Banner (Fix 4) -->
+    <div id="unlock-badge" class="unlock-badge hidden">
+      <span class="unlock-icon">🔓</span>
+      <span id="unlock-text">SAFE MODE UNLOCKED</span>
+      <span id="unlock-countdown" class="unlock-timer">15m</span>
+    </div>
+
+    <!-- Session Testing Opt-In (FIX 3) -->
+    <div class="session-opt-in-row">
+      <label class="session-opt-in-label" title="When enabled, 4D will use your current browser session cookies to test auth-gated routes under 'user' auth state. Cookie values are NEVER saved to disk.">
+        <input type="checkbox" id="chk-session-testing" />
+        Use my session for testing
+      </label>
+      <span id="session-state-badge" class="session-state-badge hidden">user auth active</span>
+    </div>
+
+    <!-- Action Toolbar (Phases 4-8) -->
+    <div class="actions-row">
+      <button id="btn-plan" class="btn-action" title="Generate task batch from coverage gaps">Plan</button>
+      <button id="btn-run" class="btn-action btn-accent" title="Execute task batch asynchronously">Run</button>
+      <button id="btn-unlock" class="btn-action btn-amber" title="Temporarily release safe mode for auth/form tests">Unlock</button>
+      <button id="btn-verify" class="btn-action" title="Replay candidate findings to kill false positives">Verify</button>
+      <button id="btn-report" class="btn-action" title="Open latest assessment report">Report</button>
+    </div>
+
+    <!-- Async Job Progress Box (Fix 2) -->
+    <div id="job-progress-container" class="progress-box hidden">
+      <div class="progress-header">
+        <span id="job-status-text" class="progress-label">Running job…</span>
+        <span id="job-progress-ratio" class="progress-ratio">0 / 0</span>
+      </div>
+      <div class="progress-bar-track">
+        <div id="job-progress-bar" class="progress-bar-fill"></div>
+      </div>
+    </div>
+
+    <div id="action-banner" class="action-banner hidden"></div>
+
+    <!-- Planned Tasks Panel (Phase 4) -->
+    <div id="panel-tasks" class="panel-box hidden">
+      <div class="panel-header">
+        <span class="panel-title">Planned Tasks (Next Batch)</span>
+        <span id="tasks-count" class="panel-subtitle">0 tasks</span>
+      </div>
+      <ul id="tasks-list" class="tasks-list"></ul>
+    </div>
+
+    <!-- Findings Panel (Phase 6) -->
+    <div id="panel-findings" class="panel-box hidden">
+      <div class="panel-header">
+        <span class="panel-title">Findings</span>
+        <span id="findings-count" class="panel-subtitle">0 findings</span>
+      </div>
+      <ul id="findings-list" class="findings-list"></ul>
+    </div>
+
+    <div class="section-title">Mapped Routes</div>
+
+    <!-- State Messages -->
+    <div id="state-loading" class="state-container">
+      <div class="spinner"></div>
+      <p class="state-text">Loading ledger…</p>
+    </div>
+
+    <div id="state-offline" class="state-container hidden">
+      <p class="state-error">Orchestrator offline at localhost:8000</p>
+      <button id="btn-retry" class="btn-secondary">Retry Connection</button>
+    </div>
+
+    <div id="state-out-of-scope" class="state-container hidden">
+      <p class="state-warning">This site is not in the 4D scope</p>
+    </div>
+
+    <div id="state-empty" class="state-container hidden">
+      <p class="state-muted">No routes mapped yet — visit the target and reload</p>
+    </div>
+
+    <!-- Scrollable Route List -->
+    <ul id="route-list" class="route-list hidden"></ul>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-left">
+      <span id="orch-dot" class="status-dot status-offline"></span>
+      <span id="orch-status-text" class="status-text">offline</span>
+    </div>
+    <div class="footer-right">
+      <a id="dashboard-link" href="http://localhost:8000/report/latest" target="_blank" rel="noreferrer">Open Report →</a>
+    </div>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

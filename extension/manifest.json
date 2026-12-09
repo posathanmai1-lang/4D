@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "4D Coverage Agent",
+  "version": "0.1.0",
+  "description": "Authorized deep coverage ledger writer for enterprise web-app pentesting. Scope-locked.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "cookies"
+  ],
+  "host_permissions": [
+    "https://monolith.dpdns.org/*",
+    "http://demo.testfire.net/*",
+    "https://demo.testfire.net/*",
+    "http://localhost:3000/*",
+    "http://localhost:5173/*",
+    "http://localhost:8000/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "4D Coverage"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://monolith.dpdns.org/*",
+        "http://demo.testfire.net/*",
+        "https://demo.testfire.net/*",
+        "http://localhost:3000/*",
+        "http://localhost:5173/*"
+      ],
+      "js": ["content/main-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://monolith.dpdns.org/*",
+        "http://demo.testfire.net/*",
+        "https://demo.testfire.net/*",
+        "http://localhost:3000/*",
+        "http://localhost:5173/*"
+      ],
+      "js": ["content/content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
